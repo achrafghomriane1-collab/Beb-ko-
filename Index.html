@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özür Dilerim Bebşko ❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Dancing+Script:wght@700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe6eb 0%, #ffd1dc 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #5a2a38;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.94);
+    width: 90%;
+    max-width: 400px;
+    border-radius: 28px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(214, 77, 114, 0.22);
+    border: 2px solid #fff;
+  }
+  .step { display: none; animation: fadeIn 0.5s ease forwards; }
+  .step.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  .emoji-big { font-size: 56px; margin-bottom: 16px; display: inline-block; }
+  h2 { font-size: 22px; margin-bottom: 12px; color: #d64d72; }
+  p { font-size: 16px; line-height: 1.6; margin-bottom: 24px; color: #6e3b49; }
+  .btn {
+    background: linear-gradient(45deg, #ff6b8b, #ff8e53);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 107, 139, 0.35);
+  }
+  .envelope {
+    width: 140px; height: 95px; background: #ff758f; margin: 20px auto 28px;
+    border-radius: 12px; position: relative; display: flex; justify-content: center; align-items: center; cursor: pointer;
+  }
+  .envelope::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    border-left: 70px solid transparent; border-right: 70px solid transparent; border-top: 52px solid #ff4d6d;
+  }
+  .heart-seal { font-size: 32px; z-index: 2; }
+  .letter-box { background: #fff9fa; border: 1.5px dashed #ffb3c1; border-radius: 18px; padding: 20px; margin-bottom: 20px; }
+  .signature { font-family: 'Dancing Script', cursive; font-size: 28px; color: #d64d72; margin-top: 12px; }
+  .art-frame {
+    width: 140px; height: 140px; margin: 0 auto 16px; border-radius: 50%;
+    background: linear-gradient(135deg, #ffe5ec, #ffc2d1); border: 4px solid #fff;
+    display: flex; justify-content: center; align-items: center; font-size: 64px;
+  }
+  .floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+</style>
+</head>
+<body>
+<div class="floating-hearts" id="hearts"></div>
+<div class="card">
+  <div class="step active" id="step1">
+    <div class="emoji-big">🥺</div>
+    <h2>Merhaba Bebşko...</h2>
+    <p>Sana söylemem gereken çok önemli bir şey var. Lütfen sonuna kadar oku olur mu?</p>
+    <button class="btn" onclick="nextStep(2)">Devam Et ✨</button>
+  </div>
+  <div class="step" id="step2">
+    <div class="emoji-big">💌</div>
+    <h2>Sana Bir Mektubum Var</h2>
+    <p>Kalbimden gelen bu küçük mektubu açmak için mühre dokun...</p>
+    <div class="envelope" onclick="nextStep(3)"><div class="heart-seal">❤️</div></div>
+    <button class="btn" onclick="nextStep(3)">Mektubu Aç</button>
+  </div>
+  <div class="step" id="step3">
+    <div class="letter-box">
+      <h2>Canım Bebşko'm ❤️</h2>
+      <p style="margin-bottom: 10px; font-weight: 500;">
+        Sözlerimle seni her zaman üzdüğüm için çok üzgünüm. Senden tüm kalbimle özür dilerim. Sen benim sahip olduğum en değerli şeysin, seni çok seviyorum.
+      </p>
+      <div class="signature">- Achraf</div>
+    </div>
+    <button class="btn" onclick="nextStep(4); celebrate();">Beni Affettin mi? 💕</button>
+  </div>
+  <div class="step" id="step4">
+    <div class="art-frame">💑</div>
+    <h2>Seni Çok Seviyorum Bebşko!</h2>
+    <p>İyi ki varsın, her şeyimsin. ❤️✨</p>
+    <button class="btn" onclick="celebrate()">Kalp Gönder 💖</button>
+  </div>
+</div>
+<script>
+  function nextStep(stepNum) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + stepNum).classList.add('active');
+  }
+  function celebrate() {
+    const container = document.getElementById('hearts');
+    const emojis = ['❤️', '💖', '💕', '🥰', '🌹', '✨'];
+    for (let i = 0; i < 35; i++) {
+      const heart = document.createElement('div');
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.position = 'absolute'; heart.style.left = Math.random() * 100 + 'vw'; heart.style.top = '100vh';
+      heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      heart.style.transition = `transform ${Math.random() * 2 + 2}s ease-out, opacity 2.5s`;
+      container.appendChild(heart);
+      setTimeout(() => { heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`; heart.style.opacity = '0'; }, 50);
+      setTimeout(() => heart.remove(), 3500);
+    }
+  }
+</script>
+</body>
+</html>
